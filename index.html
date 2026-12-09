@@ -609,7 +609,7 @@
         <p class="muted" id="ask-hint" hidden></p>
         <form class="ask-form" id="ask-form" autocomplete="off">
           <label>Nickname <input name="nick" maxlength="32" placeholder="Anonymous"></label>
-          <label>Text <textarea name="text" rows="4" maxlength="500" required placeholder="What do you want to know?"></textarea></label>
+          <label>Text <textarea name="text" rows="4" maxlength="500" required placeholder="wrote here your text"></textarea></label>
           <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="ask-row">
             <span class="muted" id="ask-count">0 / 500</span>
@@ -1218,12 +1218,12 @@
 
   /* ================= ASK ME ================= */
   const askForm = $('ask-form');
-  const ASK_PAUSE = 200000; // одна отправка в минуту с одного браузера
+  const ASK_PAUSE = 1800000; // одна отправка в минуту с одного браузера
   const askNote = (text, kind) => { const n = $('ask-status'); n.textContent = text; n.className = kind || ''; };
 
   if (!ASK_WEBHOOK) {
     askForm.hidden = true;
-    $('ask-hint').textContent = 'Questions are closed for now.';
+    $('ask-hint').textContent = 'Messages are closed for now.';
     $('ask-hint').hidden = false;
   }
   askForm.elements.text.addEventListener('input', e => { $('ask-count').textContent = e.target.value.length + ' / 500'; });
@@ -1246,7 +1246,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          username: 'Ask Me',
+          username: 'SssMessages',
           allowed_mentions: { parse: [] }, // чужой текст не должен пинговать людей
           embeds: [{ description: text.slice(0, 1000), color: 0x5df2b0, author: { name: nick }, timestamp: new Date().toISOString() }]
         }),
