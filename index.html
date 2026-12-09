@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://sssmmilles.github.io/Images/Profile/SssAvatar.png">
 <meta name="keywords" content="Sssmmilles, Zzzmmillez, ItzSssmmilles, Sss, De Lord of Smiles, De Lord of Smilez" />
 <meta name="theme-color" content="#17372f">
-<link rel="icon" href="Images/Smilelandium/IUM%20Icon.png" type="image/png">
+<link rel="icon" href="Images/Web/Favicon.png" type="image/png">
 <link rel="canonical" href="https://sssmmilles.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -298,6 +298,7 @@
   .content { min-width: 0; }
   .tabs { display: flex; gap: 26px; margin-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, .08); overflow-x: auto; }
   .tabs .icon { width: 18px; height: 18px; flex: none; }
+  .tabs img.icon { object-fit: contain; border-radius: 4px; }
   .tabs button { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 2px solid transparent; font-size: 16px; font-weight: 500; color: var(--muted); white-space: nowrap; transition: color .2s, border-color .2s; padding-top: 12px; }
   .tabs button:hover { color: var(--text); }
   .tabs button:focus-visible { outline-offset: -2px; }
@@ -368,7 +369,7 @@
   .head { --av: 156px; --al: 32px; --at: -76px; }
   .status { display: grid; gap: 6px; margin-top: 14px; }
   .status-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; background: var(--panel); animation: rise .3s ease; }
-  .status-row img { width: 36px; height: 36px; flex: none; border-radius: 6px; object-fit: cover; }
+  .status-row img { width: 52px; height: 52px; flex: none; border-radius: 6px; object-fit: cover; }
   .status-row img.emoji { width: 22px; height: 22px; border-radius: 0; margin: 0 7px; }
   .status-row div { min-width: 0; }
   .status-row small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
@@ -408,7 +409,7 @@
   .server-list { display: grid; gap: 10px; margin-top: 12px; }
   .server-card { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 12px; background: var(--panel); transition: background .2s, transform .2s, box-shadow .2s; animation: rise .35s ease backwards; animation-delay: calc(var(--n, 0) * 50ms); }
   .server-card:hover { background: var(--button-hover); transform: translateY(-2px); box-shadow: 0 3px 0 #535c5c63; }
-  .server-icon { flex: none; width: 128px; height: 128px; display: grid; place-items: center; border-radius: 14px; background: #31534e; font-size: 22px; font-weight: 700; overflow: hidden; }
+  .server-icon { flex: none; width: 128px; height: 128px; display: grid; place-items: center; border-radius: 6px; background: #31534e; font-size: 22px; font-weight: 700; overflow: hidden; }
   .server-icon img { width: 100%; height: 100%; object-fit: cover; }
   .server-info { flex: 1; min-width: 0; }
   .server-info b { display: block; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -569,9 +570,9 @@
     <div class="bar">
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tab-announcements" aria-controls="announcements" aria-selected="true"><svg class="icon"><use href="#i-bullhorn"/></svg>Announcements</button>
-      <button type="button" role="tab" id="tab-arts" aria-controls="arts" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-image"/></svg>Media</button>
-      <button type="button" role="tab" id="tab-smilelandium" aria-controls="smilelandium" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-discord"/></svg>Smilelandium</button>
-      <button type="button" role="tab" id="tab-askme" aria-controls="askme" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-help"/></svg>Ask Me</button>
+      <button type="button" role="tab" id="tab-media" aria-controls="media" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-image"/></svg>Media</button>
+      <button type="button" role="tab" id="tab-smilelandium" aria-controls="smilelandium" aria-selected="false" tabindex="-1"><img class="icon" src="Images/Smilelandium/IUM%20Icon.png" alt="">Smilelandium</button>
+      <button type="button" role="tab" id="tab-message" aria-controls="message" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-comment"/></svg>Message</button>
       <button type="button" role="tab" id="tab-servers" aria-controls="servers" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-group"/></svg>Servers</button>
     </div>
     </div>
@@ -583,7 +584,7 @@
       <div id="posts"><div class="panel muted">Loading…</div></div>
     </section>
 
-    <section id="arts" role="tabpanel" aria-labelledby="tab-arts" hidden>
+    <section id="media" role="tabpanel" aria-labelledby="tab-media" hidden>
       <div class="panel">
         <div class="mosaic" id="gallery"></div>
       </div>
@@ -602,7 +603,7 @@
       </div>
     </section>
 
-    <section id="askme" role="tabpanel" aria-labelledby="tab-askme" hidden>
+    <section id="message" role="tabpanel" aria-labelledby="tab-message" hidden>
       <div class="panel">
         <h2>Send a message</h2>
         <p class="muted" id="ask-hint" hidden></p>
@@ -1509,7 +1510,7 @@
       openTab(tab);
       if (mobile.matches) setSheet(!again);
       $('sheet').scrollTop = 0;
-      // ссылка вида .../#art открывает нужную вкладку
+      // ссылка вида .../#media открывает нужную вкладку
       history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
     });
     tab.addEventListener('keydown', e => {
@@ -1521,13 +1522,14 @@
     });
   });
   const openFromAddress = () => {
-    const hash = location.hash === '#art' ? '#arts' : location.hash;
+    const OLD = { '#art': '#media', '#arts': '#media', '#askme': '#message' };
+    const hash = OLD[location.hash] || location.hash;
     const tab = tabs.find(t => '#' + t.getAttribute('aria-controls') === hash);
     // ссылка выбирает вкладку, но не раскрывает панель на узком экране
     if (tab) openTab(tab);
   };
   addEventListener('hashchange', openFromAddress);
-  // по умолчанию нижняя панель закрыта (в том числе после перезагрузки с #arts)
+  // по умолчанию нижняя панель закрыта (в том числе после перезагрузки с #media)
   setSheet(false);
   mobile.addEventListener('change', e => { if (e.matches) setSheet(false); });
   openFromAddress();
