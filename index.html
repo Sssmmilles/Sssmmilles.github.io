@@ -525,7 +525,6 @@
       <button type="button" class="zoom avatar" data-view="Images/Profile/SssAvatar.png" data-caption="Avatar" aria-label="View avatar">
         <img src="Images/Profile/SssAvatar.png" alt="Avatar" class="pixel">
       </button>
-      <i class="presence" id="presence" data-s="offline" hidden></i>
     </div>
 
     <div class="body">
@@ -559,11 +558,6 @@
       <div class="section" id="bio-section" hidden>
         <h2>Bio</h2>
         <div class="bio rich" id="bio"></div>
-      </div>
-
-      <div class="section" id="since-section" hidden>
-        <h2>Member Since</h2>
-        <div id="since"></div>
       </div>
 
       <div class="section">
@@ -1230,12 +1224,12 @@
 
   /* ================= ASK ME ================= */
   const askForm = $('ask-form');
-  const ASK_PAUSE = 60000; // одна отправка в минуту с одного браузера
+  const ASK_PAUSE = 200000; // одна отправка в минуту с одного браузера
   const askNote = (text, kind) => { const n = $('ask-status'); n.textContent = text; n.className = kind || ''; };
 
   if (!ASK_WEBHOOK) {
     askForm.hidden = true;
-    $('ask-hint').textContent = 'Questions are closed for now. Answers to earlier ones are below.';
+    $('ask-hint').textContent = 'Questions are closed for now.';
   }
   askForm.elements.text.addEventListener('input', e => { $('ask-count').textContent = e.target.value.length + ' / 500'; });
   askForm.addEventListener('submit', async e => {
