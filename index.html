@@ -447,6 +447,17 @@
     .content { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; max-width: 600px; margin: 0 auto; padding: 0 10px env(safe-area-inset-bottom); border-radius: 12px 12px 0 0; background: linear-gradient(175deg, #17372f 0%, var(--card) 45%, #0b1420 100%); box-shadow: 0 -6px 30px rgba(0, 0, 0, .6); }
     .tabs { display: flex; gap: 6px; margin: 0; padding: 8px 0; border: 0; overflow-x: auto; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
+    /* подсказка, что вкладки можно прокрутить: затухающий край и стрелка */
+    .bar { position: relative; }
+    .bar.can-right .tabs { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+    .bar.can-left .tabs { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 44px), transparent); }
+    .bar.can-left.can-right .tabs { -webkit-mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
+    .bar::before, .bar::after { position: absolute; top: 50%; z-index: 1; transform: translateY(-50%); font-size: 30px; line-height: 1; color: #fff; opacity: 0; pointer-events: none; transition: opacity .2s; text-shadow: 0 0 6px rgba(0, 0, 0, .8); }
+    .bar::before { content: "‹"; left: 0; }
+    .bar::after { content: "›"; right: 0; }
+    .bar.can-left::before, .bar.can-right::after { opacity: .95; }
+    .bar.can-right::after { animation: nudge 1.4s ease-in-out infinite; }
+    @keyframes nudge { 50% { transform: translate(4px, -50%); } }
     .tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; flex: 1 0 auto; min-width: 76px; padding: 0 8px; height: 64px; border: 0; border-radius: 12px; font-size: 12px; transition: background .15s, color .15s; }
     .tabs .icon { display: block; width: 24px; height: 24px; }
     .content.open .tabs button[aria-selected="true"] { background: rgba(255, 255, 255, 0.03); }
@@ -1486,8 +1497,25 @@
       $(t.getAttribute('aria-controls')).hidden = !active;
     });
   }
+  // стрелки и затухание по краям, если вкладки не помещаются
+  const tabBar = document.querySelector('.bar'), tabList = document.querySelector('.tabs');
+  function updateFade() {
+    const max = tabList.scrollWidth - tabList.clientWidth;
+    tabBar.classList.toggle('can-left', tabList.scrollLeft > 4);
+    tabBar.classList.toggle('can-right', tabList.scrollLeft < max - 4);
+  }
+  tabList.addEventListener('scroll', updateFade, { passive: true });
+  addEventListener('resize', updateFade);
+  document.fonts.ready.then(updateFade);
+  updateFade();
+  // выбранная вкладка плавно встаёт по центру панели
+  function centerTab(tab) {
+    const a = tab.getBoundingClientRect(), b = tabList.getBoundingClientRect();
+    tabList.scrollBy({ left: a.left + a.width / 2 - (b.left + b.width / 2), behavior: 'smooth' });
+  }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
+      centerTab(tab);
       // повторное нажатие на открытую вкладку закрывает панель
       const again = tab.getAttribute('aria-selected') === 'true' && content.classList.contains('open');
       openTab(tab);
