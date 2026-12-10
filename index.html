@@ -1218,7 +1218,7 @@
 
   /* ================= ASK ME ================= */
   const askForm = $('ask-form');
-  const ASK_PAUSE = 800000; // одна отправка в минуту с одного браузера
+  const ASK_PAUSE = 100000; // одна отправка в минуту с одного браузера
   const askNote = (text, kind) => { const n = $('ask-status'); n.textContent = text; n.className = kind || ''; };
 
   if (!ASK_WEBHOOK) {
