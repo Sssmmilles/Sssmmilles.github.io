@@ -1218,7 +1218,7 @@
 
   /* ================= ASK ME ================= */
   const askForm = $('ask-form');
-  const ASK_PAUSE = 1800000; // одна отправка в минуту с одного браузера
+  const ASK_PAUSE = 800000; // одна отправка в минуту с одного браузера
   const askNote = (text, kind) => { const n = $('ask-status'); n.textContent = text; n.className = kind || ''; };
 
   if (!ASK_WEBHOOK) {
@@ -1256,7 +1256,7 @@
       try { localStorage.setItem('ask:last', String(Date.now())); } catch { /* без памяти */ }
       f.text.value = '';
       $('ask-count').textContent = '0 / 500';
-      askNote('Sent! I will answer it here when I can.', 'ok');
+      askNote('Sent!', 'ok');
     } catch (error) {
       console.warn(error);
       askNote('Could not send. Try again later.', 'err');
